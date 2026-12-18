@@ -1,0 +1,42 @@
+/* Fonts are served from this site (no Google request): Rubik + Assistant, SIL Open Font License */
+@font-face{font-family:Rubik;font-weight:500 700;font-display:swap;src:url(fonts/rubik-he.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;font-weight:500 700;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Assistant;font-weight:400 600;font-display:swap;src:url(fonts/assistant-he.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:400 600;font-display:swap;src:url(fonts/assistant-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{color-scheme:light dark;
+--bg:light-dark(#dfe9e1,#0c1612);--far:light-dark(#c3d5c8,#13231c);--mid:light-dark(#9fbaa6,#1a3027);
+--ink:light-dark(#12201a,#e8efe9);--soft:light-dark(#3d5248,#a9bcb0);
+--tree:light-dark(#14231b,#050b08);--lit:light-dark(#2e4a3b,#1f3a2d);
+--sun:light-dark(#ff6a2b,#f4ecd0);--card:light-dark(#ffffff,#13201a);--line:light-dark(#c6d6cb,#2a3f34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1{font:700 clamp(40px,6vw,64px)/1.05 Rubik,Arial,sans-serif;margin:0 0 28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:16px;display:flex;gap:8px 20px;justify-content:center;flex-wrap:wrap}
+
+/* card (index.html) */
+main.card{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,4vw,56px);
+ max-width:1240px;width:100%;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,16px)}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:420px}
+.card li a{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;background:var(--card);
+ border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.card li a:hover{border-color:var(--sun)}
+.card li b{font:500 14px/1 Rubik,Arial,sans-serif;color:var(--soft);width:3.5em;flex:none}
+.card li bdi{font-weight:600;font-size:18px;direction:ltr}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;max-height:78vh}
+@media(max-width:760px){main.card{grid-template-columns:minmax(0,1fr)}figure{order:-1;max-width:420px;margin:0 auto}svg{max-height:42vh}}
+
+/* privacy policy (privacy.html) */
+header.top{padding:16px max(5vw,16px);display:flex;align-items:center;gap:12px}
+header.top a{font:700 18px/1.2 Rubik,Arial,sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+header.top svg{width:28px;height:28px}
+main.doc{flex:1;width:100%;max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 48px}
+.doc .lead{font-size:19px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 28px}
+.doc h2{font:500 22px/1.25 Rubik,Arial,sans-serif;margin:32px 0 8px}
+.doc p,.doc li{max-width:68ch}
+.doc .date{color:var(--soft);margin:0 0 20px}
