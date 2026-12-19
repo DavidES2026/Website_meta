@@ -12,11 +12,21 @@
 
 ## הקמה (פעם אחת)
 
-מ-VS Code (Git Bash), אחרי `az login` ו-`gh auth login`:
+הכי פשוט: ב-Azure Cloud Shell (https://shell.azure.com, גם מהטלפון), שבו `az` ו-`gh` כבר מותקנים:
+
+```bash
+git clone -b claude/azure-static-site https://github.com/DavidES2026/Website_meta && cd Website_meta
+```
+
+```bash
+gh auth login
+```
 
 ```bash
 bash deploy/azure-create.sh
 ```
+
+או מ-VS Code (Git Bash), אחרי `az login` ו-`gh auth login`, מתוך תיקיית הריפו: `bash deploy/azure-create.sh`.
 
 הסקריפט יוצר את האתר ב-Azure Static Web Apps (Free) ושומר את מפתח הפריסה כסוד ב-GitHub.
 אחרי שבדקת את הכתובת הזמנית שהוא מדפיס:
