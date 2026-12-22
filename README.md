@@ -35,7 +35,7 @@ bash deploy/azure-create.sh
 bash deploy/azure-domain.sh
 ```
 
-הוא מחבר את `schwarzbaum.co.il` ואת `www`, ומדפיס את רשומות ה-DNS שצריך לעדכן.
+(ב-PowerShell: `.\deploy\azure-domain.ps1`.) הוא מחבר את `schwarzbaum.co.il` ואת `www`, ומדפיס את רשומות ה-DNS שצריך לעדכן.
 
 ## מבנה
 
