@@ -19,8 +19,9 @@ Write-Host ("מנוי: " + (az account show --query name -o tsv)); Check 'az acc
 
 az group create -n $RG -l $Location -o none; Check 'יצירת קבוצת משאבים'
 # בודקים קיום דרך list ולא show: ב-Windows PowerShell הודעת "לא נמצא" של show נחשבת שגיאה ועוצרת את הסקריפט.
-$exists = az staticwebapp list -g $RG --query "length([?name=='$Name'])" -o tsv; Check 'בדיקת קיום האתר'
-if ($exists -eq '0') {
+# בלי סוגריים ומרכאות בשאילתה: az ב-Windows עובר דרך cmd, שמפרק אותם ("-o was unexpected").
+$existing = @(az staticwebapp list -g $RG --query '[].name' -o tsv); Check 'בדיקת קיום האתר'
+if ($existing -notcontains $Name) {
   az staticwebapp create -n $Name -g $RG -l $Location --sku Free -o none; Check 'יצירת האתר'
 }
 
