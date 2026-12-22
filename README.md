@@ -26,7 +26,7 @@ gh auth login
 bash deploy/azure-create.sh
 ```
 
-או מ-VS Code (Git Bash), אחרי `az login` ו-`gh auth login`, מתוך תיקיית הריפו: `bash deploy/azure-create.sh`.
+או מ-VS Code: ב-PowerShell `.\deploy\azure-create.ps1`, או ב-Git Bash `bash deploy/azure-create.sh` (אחרי `az login` ו-`gh auth login`, מתוך תיקיית הריפו).
 
 הסקריפט יוצר את האתר ב-Azure Static Web Apps (Free) ושומר את מפתח הפריסה כסוד ב-GitHub.
 אחרי שבדקת את הכתובת הזמנית שהוא מדפיס:
