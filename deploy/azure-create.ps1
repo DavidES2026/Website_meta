@@ -18,8 +18,9 @@ function Check($what) { if ($LASTEXITCODE -ne 0) { throw "נכשל: $what" } }
 Write-Host ("מנוי: " + (az account show --query name -o tsv)); Check 'az account show (צריך az login)'
 
 az group create -n $RG -l $Location -o none; Check 'יצירת קבוצת משאבים'
-az staticwebapp show -n $Name -g $RG -o none 2>$null
-if ($LASTEXITCODE -ne 0) {
+# בודקים קיום דרך list ולא show: ב-Windows PowerShell הודעת "לא נמצא" של show נחשבת שגיאה ועוצרת את הסקריפט.
+$exists = az staticwebapp list -g $RG --query "length([?name=='$Name'])" -o tsv; Check 'בדיקת קיום האתר'
+if ($exists -eq '0') {
   az staticwebapp create -n $Name -g $RG -l $Location --sku Free -o none; Check 'יצירת האתר'
 }
 
